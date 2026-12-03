@@ -88,7 +88,15 @@
     .sidebar-scroll::-webkit-scrollbar-thumb { background: rgba(120,120,120,.25); border-radius: 9999px; }
     table { border-collapse: separate; border-spacing: 0; }
     @media print { aside, header, #progress { display: none !important; } main { margin: 0 !important; } }
-  </style>
+    /* About photo: a cut-out portrait over a dark glow that fades into the page */
+    .portrait-glow { background: radial-gradient(ellipse 50% 46% at 50% 50%, #121211 50%, rgba(18,18,17,0) 100%); }
+    .portrait-fade {
+      -webkit-mask-image: linear-gradient(to bottom, #000 66%, transparent 96%), linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to bottom, #000 66%, transparent 96%), linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+      mask-composite: intersect;
+    }
+</style>
 </head>
 
 <body class="bg-ink-50 text-ink-800 dark:bg-ink-900 dark:text-ink-100 font-sans transition-colors duration-300">
@@ -957,8 +965,11 @@
           ${linkedin ? `<a href="${linkedin}" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 h-10 px-4 rounded-lg text-sm font-semibold bg-ink-900 text-white dark:bg-white dark:text-ink-900 hover:opacity-90"><i class="fa-brands fa-linkedin"></i>Connect on LinkedIn</a>` : ''}
         </div>
         ${photo ? `<figure class="order-1 md:order-2 max-w-[240px] md:max-w-none">
-          <img src="${photo}" alt="${esc(a.photoAlt || name)}" width="800" height="1000" loading="eager" class="w-full aspect-[4/5] object-cover rounded-2xl border border-ink-200 dark:border-white/10 bg-white shadow-xl shadow-black/5">
-          <figcaption class="mt-3 text-sm font-semibold">${name}</figcaption>
+          <div class="relative">
+            <div class="portrait-glow absolute inset-0" aria-hidden="true"></div>
+            <img src="${photo}" alt="${esc(a.photoAlt || name)}" width="800" height="1000" loading="eager" class="portrait-fade relative w-full aspect-[4/5] object-cover">
+          </div>
+          <figcaption class="mt-1 text-sm font-semibold text-center">${name}</figcaption>
         </figure>` : ''}
       </div>
       ${highlights ? `<section class="mb-12"><h2 class="font-serif text-2xl font-semibold mb-5">${esc(a.highlightsHeading || 'Background')}</h2><ol class="space-y-4 text-[15px] leading-relaxed max-w-3xl">${highlights}</ol></section>` : ''}
