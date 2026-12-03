@@ -95,7 +95,7 @@ function writeSharePage(slug, hash, item) {
 cases.forEach(c => writeSharePage(c.id, `case-${c.id}`, c));
 booklets.forEach(b => writeSharePage(b.id, b.id, b));
 posts.forEach(p => writeSharePage(p.slug, `post-${p.slug}`, p));
-if (about) writeSharePage('about', 'about', { title: `About ${about.name || 'Mathew'}`, summary: about.headline, photo: about.photo });
+if (about) writeSharePage('about', 'about', { title: `About ${about.name || 'Mathew'}`, summary: about.headline, photo: about.sharePhoto || about.photo });
 console.log(`share/: ${cases.length + booklets.length + posts.length} link-preview pages`);
 
 // The /admin editor saves to the branch named in admin/config.yml (main).

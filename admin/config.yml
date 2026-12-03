@@ -485,7 +485,8 @@ collections:
           - { name: name, label: Your name, widget: string, hint: "Shown under the photo and in the browser tab." }
           - { name: eyebrow, label: Small label above the headline, widget: string, required: false, default: About }
           - { name: headline, label: Headline, widget: string }
-          - { name: photo, label: Photo, widget: image, required: false, hint: "A portrait, ideally 4:5 (e.g. 800 × 1000) and under 300 KB." }
+          - { name: photo, label: Photo, widget: image, required: false, hint: "A portrait, ideally 4:5 (e.g. 800 × 1000) and under 300 KB. A cut-out with a transparent background (PNG or WebP) blends into the page best." }
+          - { name: sharePhoto, label: Photo for LinkedIn previews, widget: image, required: false, hint: "JPG or PNG with a solid background, used on link-preview cards. Leave empty to use the photo above." }
           - { name: photoAlt, label: Photo description (for screen readers), widget: string, required: false }
           - { name: intro, label: Introduction, widget: markdown, minimal: true, buttons: [bold, italic, link], editor_components: [], required: false }
           - { name: highlightsHeading, label: Numbered list heading, widget: string, required: false }
