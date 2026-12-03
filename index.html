@@ -268,7 +268,6 @@
       return `<div class="msv-widget my-8">${(BLOCK_RENDERERS[block.type] || (() => ''))(block)}</div>`;
     } catch (_) { return ''; }
   }
-  const plainText = html => { const t = document.createElement('textarea'); t.innerHTML = String(html ?? ''); return t.value; }; // for tab titles
   const esc = str => String(str ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   // Fields shown as plain text; every other text field may use Markdown (**bold**, *italic*, links).
