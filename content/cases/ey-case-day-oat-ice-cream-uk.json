@@ -25,7 +25,7 @@
       "blocks": [
         {
           "type": "text",
-          "markdown": "*A 30-minute case at the EY Case Day, LUT University, Finland, 2025. Our team of three won. EY's brief stays private, so the case company is not named and no slides are shown. About 10 minutes to read.*\n\nA **market-entry case** asks two questions: *where* should a company sell next, and *how* should it get there. We had 30 minutes to answer both for a Finnish oat-based ice cream brand that was strong at home and had never sold abroad.\n\nOn the day we said: **go to the United Kingdom**, and choose between **exporting** and **setting up a UK subsidiary** once the numbers are in. That won the room, but it left the second question half-answered. So here I re-run the work with fresh 2025–26 data and finish it with a clear call."
+          "markdown": "*A 30-minute case at the EY Case Day, LUT University, Finland, 2025. Our team of three won. EY's brief stays private, so the case company is not named. The slides at the end are my own rebuild of our deck, not the originals. About 12 minutes to read.*\n\nA **market-entry case** asks two questions: *where* should a company sell next, and *how* should it get there. We had 30 minutes to answer both for a Finnish oat-based ice cream brand that was strong at home and had never sold abroad.\n\nOn the day we said: **go to the United Kingdom**, and choose between **exporting** and **setting up a UK subsidiary** once the numbers are in. That won the room, but it left the second question half-answered. So here I re-run the work with fresh 2025–26 data and finish it with a clear call."
         },
         {
           "type": "metrics",
@@ -64,7 +64,8 @@
             "**Why the UK, with fresh data:** the market, the shelf and the competitors, from 2025–26 sources.",
             "**Brexit, re-checked:** tariffs, VAT and border checks as they stand in November 2026.",
             "**Export or subsidiary:** a tub-level cost model and a break-even point.",
-            "**The roadmap and the reflection:** what I would tell the founders, and what I would do with three hours instead of 30 minutes."
+            "**The roadmap and the reflection:** what I would tell the founders, and what I would do with three hours instead of 30 minutes.",
+            "**The deck, rebuilt:** all 16 slides of the stronger version, from the answer to the sources."
           ]
         }
       ]
@@ -402,6 +403,129 @@
         {
           "type": "text",
           "markdown": "**Sources:** GFI Europe, *UK plant-based food retail market insights 2024–2025* (June 2026, Circana and NIQ data); Mintel *UK Ice Cream Report 2024* via FrozenFoodsBiz; Glacier figures via Food Management Today (Dec 2025); *The Magnum Ice Cream Company* (Wikipedia, 2025 figures); ConfectioneryNews on Froneri (Oct 2025); HMRC VAT manual VFOOD5520; GOV.UK guidance on rules of origin (updated Sept 2026) and on importing composite products; Food Manufacture on the UK–EU SPS deal (4 Nov 2026); Tesco.com and the isitvegan UK guide (Apr 2026) for shelf prices. The cost model and break-even use my own assumptions, shown on the charts."
+        }
+      ]
+    },
+    {
+      "type": "blocks",
+      "kicker": "The deck",
+      "title": "The deck, rebuilt: every slide",
+      "blocks": [
+        {
+          "type": "text",
+          "markdown": "Here is the stronger version of our deck, rebuilt slide by slide. It keeps the structure we used on the day (where, then how) but adds the data, the numbers per tub and a firm call. The company stays unnamed and there is no EY branding."
+        },
+        {
+          "type": "image",
+          "image": "images/uploads/ey-case-day-slide-01.jpg",
+          "alt": "Slide 1 of 16. Cover: Taking a Nordic oat ice cream to Britain, with the answer in one line: export through a distributor, open a UK subsidiary only past about 1.2 million tubs a year.",
+          "caption": "Slide 1 of 16. The cover. The answer sits on the first slide, not the last.",
+          "size": "wide"
+        },
+        {
+          "type": "image",
+          "image": "images/uploads/ey-case-day-slide-02.jpg",
+          "alt": "Slide 2 of 16. The answer first: three cards for where (the UK), how (export through a UK distributor) and when to switch (past about 1.2 million tubs a year).",
+          "caption": "Slide 2 of 16. The full answer up front, so the rest of the deck only has to prove it.",
+          "size": "wide"
+        },
+        {
+          "type": "image",
+          "image": "images/uploads/ey-case-day-slide-03.jpg",
+          "alt": "Slide 3 of 16. The brief: four facts about the brand, premium at home, oat not dairy, a small home market and no export experience, and the key question.",
+          "caption": "Slide 3 of 16. The brief in four facts, in my own words.",
+          "size": "wide"
+        },
+        {
+          "type": "image",
+          "image": "images/uploads/ey-case-day-slide-04.jpg",
+          "alt": "Slide 4 of 16. Issue tree: should the brand go international splits into where first (market attractiveness) and how to get in (entry mode).",
+          "caption": "Slide 4 of 16. Our approach: two questions, answered in order.",
+          "size": "wide"
+        },
+        {
+          "type": "image",
+          "image": "images/uploads/ey-case-day-slide-05.jpg",
+          "alt": "Slide 5 of 16. Four big numbers on the UK: about £2bn ice cream sales by 2028, 48% of Europe's market with Germany and France, 31% of households buy plant milk, and a 72% plant-milk price premium.",
+          "caption": "Slide 5 of 16. Where: the UK is large, trading up, and already buys oat.",
+          "size": "wide"
+        },
+        {
+          "type": "image",
+          "image": "images/uploads/ey-case-day-slide-06.jpg",
+          "alt": "Slide 6 of 16. Bar chart of UK plant-based sales growth in 2025: cheese +12.6%, yoghurt +10.0%, milk +0.5%, cream −4.7%, meat −7.3%.",
+          "caption": "Slide 6 of 16. Where: dairy swaps grow while meat swaps shrink.",
+          "size": "wide"
+        },
+        {
+          "type": "image",
+          "image": "images/uploads/ey-case-day-slide-07.jpg",
+          "alt": "Slide 7 of 16. Table of the UK dairy-free shelf: Ben & Jerry's Non-Dairy, Swedish Glace, Oatly and supermarket own label, with what each means for us.",
+          "caption": "Slide 7 of 16. Where: the giants already own the shelf. This fixes the 'no major competitor' slip in our original SWOT.",
+          "size": "wide"
+        },
+        {
+          "type": "image",
+          "image": "images/uploads/ey-case-day-slide-08.jpg",
+          "alt": "Slide 8 of 16. Bar chart of shelf price per litre: Swedish Glace £4.67, our proposed tub £9.00, Ben & Jerry's Non-Dairy about £11.83.",
+          "caption": "Slide 8 of 16. Where: we aim at the empty middle of the shelf.",
+          "size": "wide"
+        },
+        {
+          "type": "image",
+          "image": "images/uploads/ey-case-day-slide-09.jpg",
+          "alt": "Slide 9 of 16. Brexit re-checked: £0 tariff, 20% VAT in both routes, lighter border checks for plant-based, and the UK–EU food deal expected in 2027–28.",
+          "caption": "Slide 9 of 16. How: the import duty we feared is £0.",
+          "size": "wide"
+        },
+        {
+          "type": "image",
+          "image": "images/uploads/ey-case-day-slide-10.jpg",
+          "alt": "Slide 10 of 16. Table of four routes into the UK: export via a distributor, own sales subsidiary, UK co-packer and own UK factory, by cost, control, risk and fit.",
+          "caption": "Slide 10 of 16. How: a distributor fits a first-time exporter best.",
+          "size": "wide"
+        },
+        {
+          "type": "image",
+          "image": "images/uploads/ey-case-day-slide-11.jpg",
+          "alt": "Slide 11 of 16. Stacked bars splitting a £4.50 tub. Export keeps £0.65 after a £0.61 distributor margin; a subsidiary keeps £1.06.",
+          "caption": "Slide 11 of 16. How: a subsidiary keeps £0.41 more per tub, before its yearly cost.",
+          "size": "wide"
+        },
+        {
+          "type": "image",
+          "image": "images/uploads/ey-case-day-slide-12.jpg",
+          "alt": "Slide 12 of 16. Line chart of yearly contribution against tubs sold. Export and subsidiary lines cross at about 1.2 million tubs a year.",
+          "caption": "Slide 12 of 16. How: export wins until about 1.2 million tubs a year.",
+          "size": "wide"
+        },
+        {
+          "type": "image",
+          "image": "images/uploads/ey-case-day-slide-13.jpg",
+          "alt": "Slide 13 of 16. Recommendation: export to the UK through a specialist distributor as a premium Nordic oat tub at about £4.50.",
+          "caption": "Slide 13 of 16. The call our 30-minute deck did not make.",
+          "size": "wide"
+        },
+        {
+          "type": "image",
+          "image": "images/uploads/ey-case-day-slide-14.jpg",
+          "alt": "Slide 14 of 16. Roadmap in four steps, get ready, prove it, scale, take control, each with a gate.",
+          "caption": "Slide 14 of 16. Four steps, each unlocked by proof from the one before.",
+          "size": "wide"
+        },
+        {
+          "type": "image",
+          "image": "images/uploads/ey-case-day-slide-15.jpg",
+          "alt": "Slide 15 of 16. Table of four signals that would change the call and what we would do instead.",
+          "caption": "Slide 15 of 16. The numbers that would change our mind.",
+          "size": "wide"
+        },
+        {
+          "type": "image",
+          "image": "images/uploads/ey-case-day-slide-16.jpg",
+          "alt": "Slide 16 of 16. Sources and my illustrative cost assumptions.",
+          "caption": "Slide 16 of 16. Sources and assumptions. No figures come from EY's brief.",
+          "size": "wide"
         }
       ]
     }
