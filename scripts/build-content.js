@@ -42,7 +42,11 @@ const cases = readFolder('cases')
 const siteFile = path.join(dir('site.json'));
 const site = fs.existsSync(siteFile) ? JSON.parse(fs.readFileSync(siteFile, 'utf8')) : {};
 
-fs.writeFileSync(dir('library.json'), JSON.stringify({ generated: new Date().toISOString(), site, booklets, posts, cases }));
+// The About page, edited under "About Page" in the editor.
+const aboutFile = path.join(dir('about.json'));
+const about = fs.existsSync(aboutFile) ? JSON.parse(fs.readFileSync(aboutFile, 'utf8')) : null;
+
+fs.writeFileSync(dir('library.json'), JSON.stringify({ generated: new Date().toISOString(), site, booklets, posts, cases, about }));
 console.log(`content/library.json: ${booklets.length} booklets, ${posts.length} posts, ${cases.length} case studies`);
 
 // Share pages for LinkedIn and other link previews.
@@ -91,6 +95,7 @@ function writeSharePage(slug, hash, item) {
 cases.forEach(c => writeSharePage(c.id, `case-${c.id}`, c));
 booklets.forEach(b => writeSharePage(b.id, b.id, b));
 posts.forEach(p => writeSharePage(p.slug, `post-${p.slug}`, p));
+if (about) writeSharePage('about', 'about', { title: `About ${about.name || 'Mathew'}`, summary: about.headline, photo: about.photo });
 console.log(`share/: ${cases.length + booklets.length + posts.length} link-preview pages`);
 
 // The /admin editor saves to the branch named in admin/config.yml (main).

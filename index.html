@@ -111,8 +111,9 @@
       </div>
       <nav class="flex items-center gap-1 text-sm font-medium" aria-label="Site">
         <a href="#" data-home class="top-link hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-lg hover:bg-ink-100 dark:hover:bg-white/5" data-top="home"><i class="fa-solid fa-book text-xs opacity-70"></i>Library</a>
-        <a href="#case-studies" data-cases class="top-link inline-flex items-center gap-1.5 h-9 px-3 rounded-lg hover:bg-ink-100 dark:hover:bg-white/5" data-top="cases"><i class="fa-solid fa-briefcase text-xs opacity-70"></i><span id="casesNavLabel">Case Studies</span></a>
-        <a href="#prep" data-prep class="top-link inline-flex items-center gap-1.5 h-9 px-3 rounded-lg hover:bg-ink-100 dark:hover:bg-white/5" data-top="prep"><i class="prep-icon fa-solid fa-graduation-cap text-xs opacity-70"></i><span class="prep-name hidden sm:inline">Scholar&rsquo;s Vault</span><span class="prep-name sr-only sm:hidden">Scholar&rsquo;s Vault</span></a>
+        <a href="#case-studies" data-cases class="top-link inline-flex items-center gap-1.5 h-9 px-2 sm:px-3 whitespace-nowrap rounded-lg hover:bg-ink-100 dark:hover:bg-white/5" data-top="cases"><i class="fa-solid fa-briefcase text-xs opacity-70"></i><span id="casesNavLabel" class="hidden sm:inline">Case Studies</span><span class="sr-only sm:hidden">Case Studies</span></a>
+        <a href="#prep" data-prep class="top-link inline-flex items-center gap-1.5 h-9 px-2 sm:px-3 whitespace-nowrap rounded-lg hover:bg-ink-100 dark:hover:bg-white/5" data-top="prep"><i class="prep-icon fa-solid fa-graduation-cap text-xs opacity-70"></i><span class="prep-name hidden sm:inline">Scholar&rsquo;s Vault</span><span class="prep-name sr-only sm:hidden">Scholar&rsquo;s Vault</span></a>
+        <a href="#about" data-about class="top-link inline-flex items-center gap-1.5 h-9 px-2 sm:px-3 whitespace-nowrap rounded-lg hover:bg-ink-100 dark:hover:bg-white/5" data-top="about"><i class="fa-solid fa-user text-xs opacity-70"></i><span class="hidden sm:inline">About</span><span class="sr-only sm:hidden">About</span></a>
       </nav>
     </div>
   </header>
@@ -170,6 +171,9 @@
     <!-- My case studies (projects and case competitions) -->
     <section id="casesView" class="max-w-5xl mx-auto px-4 sm:px-8 py-10 sm:py-14 hidden"></section>
 
+    <!-- About Mathew -->
+    <section id="aboutView" class="max-w-5xl mx-auto px-4 sm:px-8 py-10 sm:py-14 hidden"></section>
+
     <!-- Prep materials (study guides and handbooks; built to go behind a sign-in later) -->
     <section id="prepView" class="max-w-5xl mx-auto px-4 sm:px-8 py-10 sm:py-14 hidden"></section>
 
@@ -193,7 +197,7 @@
     </div>
     <footer class="max-w-4xl mx-auto px-4 sm:px-8 pb-12 text-xs text-ink-700/50 dark:text-white/30 flex flex-wrap justify-between gap-2 border-t border-ink-200 dark:border-white/10 pt-6">
       <span id="footerText">&copy; <span id="year"></span> Mathew - Blogs. Educational content for strategy students &amp; operators.</span>
-      <span id="footerNote">Figures in startup models are illustrative.</span>
+      <span><a href="#about" data-about class="underline underline-offset-2 hover:text-accent dark:hover:text-accent-dark mr-3">About</a><span id="footerNote">Figures in startup models are illustrative.</span></span>
     </footer>
   </main>
 
@@ -922,6 +926,57 @@
   }
 
   /* =========================================================
+     ABOUT PAGE (content/about.json, "About Page" in the editor)
+     ========================================================= */
+  let ABOUT = null;
+  // Only web links and in-site #links are used, so a mistyped field can't run script.
+  const safeHref = u => { const v = String(u || '').trim(); return /^(https?:\/\/|#)/i.test(v) ? esc(v) : ''; };
+  function renderAboutPage() {
+    const a = ABOUT || {};
+    const name = esc(a.name || 'Mathew');
+    const list = (items, numbered) => (items || []).filter(i => i && (i.label || i.text)).map((i, n) => {
+      const href = safeHref(i.link);
+      const inner = `
+          ${numbered ? `<span class="shrink-0 w-7 h-7 rounded-full grid place-items-center text-xs font-mono font-semibold bg-accent/10 text-accent dark:bg-accent-dark/15 dark:text-accent-dark">${n + 1}</span>` : `<i class="fa-solid fa-arrow-right mt-1 text-xs text-accent dark:text-accent-dark"></i>`}
+          <span class="min-w-0"><span class="font-semibold">${esc(i.label || '')}${i.label && i.text ? ':' : ''}</span> <span class="${muted}">${inlineMd(String(i.text || ''))}</span></span>`;
+      return href
+        ? `<li><a href="${href}" class="flex gap-3 p-4 rounded-xl border border-ink-200 dark:border-white/10 hover:border-ink-900 dark:hover:border-white/40 transition">${inner}</a></li>`
+        : `<li class="flex gap-3">${inner}</li>`;
+    }).join('');
+    const highlights = list(a.highlights, true);
+    const work = list(a.work, false);
+    const linkedin = safeHref(a.linkedin);
+    const photo = a.photo ? esc(a.photo) : '';
+    $('#aboutView').innerHTML = `
+      <button data-home class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium border border-ink-200 dark:border-white/15 hover:bg-white dark:hover:bg-white/5 mb-8"><i class="fa-solid fa-arrow-left text-[10px]"></i>Library</button>
+      <div class="grid md:grid-cols-[minmax(0,1fr)_280px] gap-8 md:gap-12 items-start mb-12">
+        <div class="order-2 md:order-1">
+          <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-accent dark:text-accent-dark mb-3">${esc(a.eyebrow || 'About')}</p>
+          <h1 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1]">${esc(a.headline || `About ${name}`)}</h1>
+          ${a.intro ? `<p class="mt-5 text-lg ${muted} leading-relaxed">${inlineMd(String(a.intro))}</p>` : ''}
+          ${linkedin ? `<a href="${linkedin}" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 h-10 px-4 rounded-lg text-sm font-semibold bg-ink-900 text-white dark:bg-white dark:text-ink-900 hover:opacity-90"><i class="fa-brands fa-linkedin"></i>Connect on LinkedIn</a>` : ''}
+        </div>
+        ${photo ? `<figure class="order-1 md:order-2 max-w-[240px] md:max-w-none">
+          <img src="${photo}" alt="${esc(a.photoAlt || name)}" width="800" height="1000" loading="eager" class="w-full aspect-[4/5] object-cover rounded-2xl border border-ink-200 dark:border-white/10 bg-white shadow-xl shadow-black/5">
+          <figcaption class="mt-3 text-sm font-semibold">${name}</figcaption>
+        </figure>` : ''}
+      </div>
+      ${highlights ? `<section class="mb-12"><h2 class="font-serif text-2xl font-semibold mb-5">${esc(a.highlightsHeading || 'Background')}</h2><ol class="space-y-4 text-[15px] leading-relaxed max-w-3xl">${highlights}</ol></section>` : ''}
+      ${work ? `<section class="mb-12"><h2 class="font-serif text-2xl font-semibold mb-5">${esc(a.workHeading || 'What I run')}</h2><ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm leading-relaxed">${work}</ul></section>` : ''}
+      ${a.closing ? `<p class="max-w-3xl text-base ${muted} leading-relaxed border-t border-ink-200 dark:border-white/10 pt-6">${inlineMd(String(a.closing))}</p>` : ''}`;
+  }
+
+  function showAbout() {
+    view = 'about';
+    if (observer) observer.disconnect();
+    showOnly('#aboutView');
+    renderAboutPage();
+    renderSidebar();
+    document.title = `About ${plainText(ABOUT?.name || 'Mathew')} · ${SITE.plainName}`;
+    window.scrollTo({ top: 0 });
+  }
+
+  /* =========================================================
      SCHOLAR'S VAULT (the students-only section, still at #prep)
      The guides are NOT in this repository. They live in a private Supabase storage
      bucket ("vault"), uploaded from the private msv-vault repository, and Supabase
@@ -1554,7 +1609,7 @@
     $('.cases-link').classList.toggle('dark:bg-white/5', view === 'cases');
     $('#casesCount').textContent = CASES.length || '';
     const onPrep = view === 'prep' || (view === 'booklet' && docKind === 'prep');
-    $$('.top-link').forEach(l => l.classList.toggle('active', l.dataset.top === (onCases ? 'cases' : onPrep ? 'prep' : view === 'home' ? 'home' : '')));
+    $$('.top-link').forEach(l => l.classList.toggle('active', l.dataset.top === (onCases ? 'cases' : onPrep ? 'prep' : view === 'home' ? 'home' : view === 'about' ? 'about' : '')));
     $('.prep-link').classList.toggle('bg-white', view === 'prep');
     $('.prep-link').classList.toggle('dark:bg-white/5', view === 'prep');
     $('#prepCount').textContent = PREP.length || '';
@@ -1632,7 +1687,7 @@
 
   let currentPost = null;
   function showOnly(id) {
-    ['#home', '#casesView', '#prepView', '#bookletView', '#postView'].forEach(sel => $(sel).classList.toggle('hidden', sel !== id));
+    ['#home', '#casesView', '#aboutView', '#prepView', '#bookletView', '#postView'].forEach(sel => $(sel).classList.toggle('hidden', sel !== id));
   }
 
   function showHome() {
@@ -1692,6 +1747,7 @@
   function route(hash, chapter) {
     if (hash.startsWith('post-')) showPost(hash.slice(5));
     else if (hash === 'case-studies') showCases();
+    else if (hash === 'about') showAbout();
     else if (hash === 'prep') showPrep();
     else if (hash.startsWith('prep-')) withPrep(() => showBooklet(hash.slice(5), chapter, 'prep'));
     else if (hash.startsWith('case-')) showBooklet(hash.slice(5), chapter, 'case');
@@ -1731,6 +1787,8 @@
     if (home) { e.preventDefault(); closeMenu(); navigate('home'); return; }
     const casesLink = e.target.closest('[data-cases]');
     if (casesLink) { e.preventDefault(); closeMenu(); navigate('case-studies'); return; }
+    const aboutLink = e.target.closest('[data-about]');
+    if (aboutLink) { e.preventDefault(); closeMenu(); navigate('about'); return; }
     const prepLink = e.target.closest('[data-prep]');
     if (prepLink) { e.preventDefault(); closeMenu(); navigate('prep'); return; }
     const prepItem = e.target.closest('[data-prep-item]');
@@ -1901,6 +1959,7 @@
       BOOKLETS = (data.booklets || []).map(b => renderInlineMarkdown(withDefaults(b)));
       POSTS = (data.posts || []).map(preparePost);
       CASES = (data.cases || []).map(c => renderInlineMarkdown(caseWithDefaults(c)));
+      ABOUT = data.about || null;
       currentId = BOOKLETS[0]?.id ?? null;
       libraryReady = true;
       if (PREVIEW) { if (pendingPreview) renderPreview(pendingPreview); return; }

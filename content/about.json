@@ -1,0 +1,24 @@
+{
+  "name": "Mathew",
+  "eyebrow": "About",
+  "headline": "I write about strategy the way I wish someone had taught it to me.",
+  "photo": "images/uploads/mathew-portrait.jpg",
+  "photoAlt": "Portrait of Mathew in a navy suit and red tie",
+  "intro": "This site is a library of business strategy written by someone who has tried it on paper and in real life. I'm Mathew: an MBA from **Goa Institute of Management (GIM)**, a case competition winner, a founder whose startup did not survive, and a teacher. Here we take one idea at a time, define it plainly, break it into parts and test it on a company you have seen.",
+  "highlightsHeading": "What shapes the writing here",
+  "highlights": [
+    { "label": "Case competitions", "text": "I have competed and won, so every case on this site ends with a recommendation, not only an analysis. e.g. a 30-minute EY Case Day at LUT University, Finland, where we took an oat ice cream brand to the UK." },
+    { "label": "A startup that failed", "text": "I founded a venture and watched it close. Hence the booklets spend time on cash, unit economics and the unglamorous parts that decide whether a business lasts." },
+    { "label": "Startups and incubators", "text": "I have worked alongside early-stage founders and an incubator, thus the frameworks here are tested against small teams with small budgets, not only large companies." },
+    { "label": "Teaching", "text": "I teach in college classrooms, so each idea starts with a one-line definition and an everyday example. e.g. a ₹1 water bottle, or a packed café that still shuts down." },
+    { "label": "Two countries", "text": "An MBA in India and a 2025 study term at LUT University in Finland gave me a second lens. e.g. why a Coke costs €0.90 in one shop and €4 in the next, while India prints one MRP." }
+  ],
+  "workHeading": "What I run",
+  "work": [
+    { "label": "Scholar's Vault", "text": "Study guides, handbooks and workbooks for MBA entrants and case competitors.", "link": "#prep" },
+    { "label": "CAT-to-MBA mentoring", "text": "Three stages for students between CAT and Day One of the MBA: basics, case competitions and a live project.", "link": "#post-cat-to-mba-mentoring" },
+    { "label": "My Case Studies", "text": "Write-ups of my own projects and case competitions, including what went wrong.", "link": "#case-studies" }
+  ],
+  "linkedin": "",
+  "closing": "If something here helped you, or you think I got it wrong, I would like to hear it."
+}
