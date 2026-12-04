@@ -53,8 +53,11 @@ console.log(`content/library.json: ${booklets.length} booklets, ${posts.length} 
 // The site routes with #hashes, which link-preview crawlers ignore, so every shared
 // link would show the same home-page card. For each item we write a tiny page at
 // share/<slug>/ with its own title, summary and image, which sends readers on to
-// the real page. Share https://mathewvadasseril.github.io/msv-blogs/share/<slug>/
-const SITE_URL = (process.env.SITE_URL || 'https://mathewvadasseril.github.io/msv-blogs/').replace(/\/?$/, '/');
+// the real page. Share http://msvacads.com/share/<slug>/
+// http, not https, until GitHub issues the msvacads.com certificate and "Enforce HTTPS"
+// is ticked (Settings > Pages). http links keep working after that: they redirect to https.
+// Then switch this, and the canonical/og tags at the top of index.html, to https.
+const SITE_URL = (process.env.SITE_URL || 'http://msvacads.com/').replace(/\/?$/, '/');
 const shareDir = path.join(root, 'share');
 fs.rmSync(shareDir, { recursive: true, force: true });
 const attr = s => String(s ?? '').replace(/[*_`#>]/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim()
