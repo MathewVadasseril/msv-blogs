@@ -478,6 +478,8 @@ collections:
           - { name: prepIntro, label: "Scholar's Vault page introduction", widget: markdown, minimal: true, buttons: [bold, italic, strikethrough, link, code], editor_components: [], required: false, hint: "Paragraph under the title on the Prep Materials page." }
           - { name: footerText, label: Footer text, widget: string, required: false, hint: "Shown after © year and the site name." }
           - { name: footerNote, label: Footer note (right side), widget: string, required: false }
+          - { name: ideaFormUrl, label: '"Send me an idea" form link', widget: string, required: false, hint: "The Google Form's share link (starts with https://). Shown under every booklet, case study and blog post, and in the footer. Leave empty to hide." }
+          - { name: ideaFormPieceEntry, label: '"Which piece" prefill id', widget: string, required: false, hint: "Optional. From the form's 'Get pre-filled link', the entry.123456789 part for the 'Which piece' question, so each page fills in its own title." }
       - name: about
         label: About page
         file: content/about.json
