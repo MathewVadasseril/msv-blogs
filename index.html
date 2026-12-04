@@ -205,7 +205,7 @@
     </div>
     <footer class="max-w-4xl mx-auto px-4 sm:px-8 pb-12 text-xs text-ink-700/50 dark:text-white/30 flex flex-wrap justify-between gap-2 border-t border-ink-200 dark:border-white/10 pt-6">
       <span id="footerText">&copy; <span id="year"></span> Mathew - Blogs. Educational content for strategy students &amp; operators.</span>
-      <span><a href="#about" data-about class="underline underline-offset-2 hover:text-accent dark:hover:text-accent-dark mr-3">About</a><span id="footerNote">Figures in startup models are illustrative.</span></span>
+      <span><a id="footerIdea" href="#" target="_blank" rel="noopener" class="hidden underline underline-offset-2 hover:text-accent dark:hover:text-accent-dark mr-3">Send me an idea</a><a href="#about" data-about class="underline underline-offset-2 hover:text-accent dark:hover:text-accent-dark mr-3">About</a><span id="footerNote">Figures in startup models are illustrative.</span></span>
     </footer>
   </main>
 
@@ -260,6 +260,10 @@
     prepIntro: 'Study guides, handbooks and practice workbooks for MBA entrants and case competitors. Each one explains the basics in plain words, then gives you something to practise on.',
     footerText: 'Educational content for strategy students & operators.',
     footerNote: 'Figures in startup models are illustrative.',
+    // "Send me an idea" Google Form shown under every booklet, case study and post, and in the footer.
+    ideaFormUrl: '',
+    // The form's prefill id for "Which piece is this about?" (e.g. entry.123456789), so the title is filled in.
+    ideaFormPieceEntry: '',
   };
   let SITE = { ...SITE_DEFAULTS };
 
@@ -369,6 +373,8 @@
     site.casesIntro = inlineMd(String(merged.casesIntro ?? ''));
     site.prepIntro = inlineMd(String(merged.prepIntro ?? ''));
     site.plainName = String(merged.siteName || SITE_DEFAULTS.siteName); // for browser tab titles
+    site.ideaFormUrl = /^https:\/\//i.test(String(merged.ideaFormUrl || '').trim()) ? String(merged.ideaFormUrl).trim() : '';
+    site.ideaFormPieceEntry = /^entry\.\d+$/.test(String(merged.ideaFormPieceEntry || '').trim()) ? String(merged.ideaFormPieceEntry).trim() : '';
     return site;
   }
 
@@ -378,6 +384,33 @@
     $('#siteTagline').classList.toggle('sm:inline', !!SITE.headerTagline);
     $('#footerText').innerHTML = `&copy; ${new Date().getFullYear()} ${SITE.siteName}.${SITE.footerText ? ' ' + SITE.footerText : ''}`;
     $('#footerNote').innerHTML = SITE.footerNote;
+    const ideaLink = $('#footerIdea');
+    ideaLink.href = ideaFormHref('');
+    ideaLink.classList.toggle('hidden', !SITE.ideaFormUrl);
+  }
+
+  // Link to the "Send me an idea" Google Form, with the piece's title prefilled when the entry id is set.
+  function ideaFormHref(pieceTitle) {
+    if (!SITE.ideaFormUrl) return '';
+    const piece = plainText(pieceTitle || '').trim();
+    if (!piece || !SITE.ideaFormPieceEntry) return SITE.ideaFormUrl;
+    const sep = SITE.ideaFormUrl.includes('?') ? '&' : '?';
+    return `${SITE.ideaFormUrl}${sep}usp=pp_url&${SITE.ideaFormPieceEntry}=${encodeURIComponent(piece)}`;
+  }
+
+  // Card under every booklet, case study and blog post inviting readers to send Mathew an idea privately.
+  function ideaCard(pieceTitle) {
+    const href = ideaFormHref(pieceTitle);
+    if (!href) return '';
+    return `
+      <aside class="idea-card mt-12 ${card} p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+        <div class="shrink-0 w-11 h-11 rounded-full bg-accent/10 dark:bg-accent-dark/15 text-accent dark:text-accent-dark flex items-center justify-center"><i class="fa-regular fa-lightbulb text-lg"></i></div>
+        <div class="flex-1 min-w-0">
+          <p class="font-serif text-lg font-semibold">Got an idea or a sharper take?</p>
+          <p class="text-sm ${muted} mt-1 leading-relaxed">Send it to me privately: a question, a counter-argument, a company I should study next. I read every one.</p>
+        </div>
+        <a href="${esc(href)}" target="_blank" rel="noopener" class="shrink-0 inline-flex items-center justify-center gap-2 h-10 px-4 rounded-lg text-sm font-semibold bg-ink-900 text-white dark:bg-white dark:text-ink-900 hover:opacity-90">Send me an idea<i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i></a>
+      </aside>`;
   }
 
   function formatDate(d) {
@@ -698,6 +731,8 @@
 
       ${renderChapters(c)}
 
+      ${ideaCard(c.title)}
+
       ${next ? `<button data-case="${next.id}" class="mt-10 w-full text-left ${card} p-6 hover:border-ink-900 dark:hover:border-white/40 transition flex items-center justify-between gap-4">
           <div><p class="text-xs ${muted}">Next case study · ${next.kind}${next.year ? ` · ${next.year}` : ''}</p><p class="font-serif text-xl font-semibold mt-1">${next.title}</p></div>
           <i class="fa-solid fa-arrow-right text-xl"></i></button>` : `<button data-cases class="mt-10 w-full text-left ${card} p-6 hover:border-ink-900 dark:hover:border-white/40 transition flex items-center justify-between gap-4">
@@ -726,6 +761,8 @@
       </header>
 
       ${chapters}
+
+      ${ideaCard(b.title)}
 
       <!-- Next booklet -->
       ${(() => {
@@ -1749,7 +1786,8 @@
         <span class="${muted}"><i class="fa-regular fa-clock mr-1"></i>${p.readTime} min read</span>
         ${p.topics.map(t => `<span class="px-2 py-0.5 rounded-md bg-ink-100 dark:bg-white/10">#${t}</span>`).join('')}
       </div>
-      <div class="post-body mt-8">${p.html}</div>`;
+      <div class="post-body mt-8">${p.html}</div>
+      ${ideaCard(p.title)}`;
     renderSidebar();
     document.title = `${plainText(p.title)} · ${SITE.plainName}`;
     window.scrollTo({ top: 0 });
