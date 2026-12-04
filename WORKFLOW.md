@@ -6,7 +6,7 @@ How changes reach **Mathew - Blogs**. Read this before changing the site.
 
 | | Live site | Test site |
 |---|---|---|
-| Address | https://mathewvadasseril.github.io/msv-blogs/ | https://msvblogs-dev.netlify.app |
+| Address | https://msvacads.com/ | https://msvblogs-dev.netlify.app |
 | Hosted on | GitHub Pages | Netlify (project `msvblogs-dev`) |
 | Deploys from branch | `main` | `develop` |
 | Who can see it | Everyone | Only the owner (Private) |
@@ -27,7 +27,7 @@ changes), put `[skip netlify]` in the commit message.
 
 ### Blog posts and small changes → straight to `main`
 
-- **Posts, booklets and case studies:** write them at https://mathewvadasseril.github.io/msv-blogs/admin/.
+- **Posts, booklets and case studies:** write them at https://msvacads.com/admin/.
   - Every post, booklet and case study has a **Draft** switch, **on by default**. Saving with it on keeps the entry hidden from the site and lists it under **Drafts** in the editor's sidebar (**Draft Posts**, **Draft Booklets**, **Draft Case Studies**). Open one there to keep editing, with the live preview.
   - The main button reads **Save** while Draft is on and **Publish** when it's off.
   - **To publish:** switch **Draft** off and click **Publish**. A confirmation asks you to type **admin** and press Enter; then the entry moves to **Blog Posts** / **Strategy Booklets** / **My Case Studies** and the live site updates a minute or two later. Switching Draft back on and saving hides it again.
@@ -59,7 +59,7 @@ When no major change is in progress, `develop` sits idle and falls behind `main`
 - On every deploy, `node scripts/build-content.js` bundles the content into `content/library.json`.
   - GitHub Pages runs it from `.github/workflows/pages.yml` on every push to `main`.
   - Netlify runs it from `netlify.toml`. On builds of any branch other than `main`, it also points the editor at that branch.
-- Paths in the site are relative (no leading `/`), because GitHub Pages serves it from the `/msv-blogs/` sub-folder. Keep new paths relative.
+- Paths in the site are relative (no leading `/`). The site now lives at the root of msvacads.com, but old https://mathewvadasseril.github.io/msv-blogs/ links still redirect there, so keep new paths relative.
 - Each booklet has a `chapters` list. A chapter's `type` picks its layout: `blocks` ("Build your own": a list of text, image, callout, cards, quote, table, metrics, timeline and listbox blocks), `intuition`, `framework`, `casestudy`, `slides`, `venture`, or `text` (free-form Markdown). Older files with fixed `ch1`–`ch5` fields still display.
 - **My Case Studies** is its own page at `#case-studies` (linked from the header, the sidebar and a card on the home page); each one opens at `#case-<file name>`. A case study has the same chapter list as a booklet (the `chapters` field is shared through the `&chapters_field` YAML anchor), plus Type (Project, Case competition, Venture, Internship, Consulting), Year, Organisation or competition, My role, Result and Team. The page's title and introduction are in **Site Settings**. With no published case studies, the page shows a "coming soon" note.
 - Uploaded images go to `images/uploads/`.
@@ -131,6 +131,6 @@ When the token expires, create a new one the same way and sign in again.
 
 The site moves between pages with `#` links, and LinkedIn ignores everything after the `#`, so a plain link always previews as the home page. Share the **share link** instead; it shows the right title, summary and picture, then opens the page:
 
-`https://mathewvadasseril.github.io/msv-blogs/share/<file-name>/`
+`https://msvacads.com/share/<file-name>/`
 
 `<file-name>` is the JSON file's name without `.json`, e.g. `share/greek-surplus-food-expansion/`. Share pages are made on every deploy, so new posts get one automatically. The picture is the first JPG/PNG in the post, or `images/og-default.png`.
