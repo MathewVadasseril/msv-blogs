@@ -131,6 +131,8 @@ When the token expires, create a new one the same way and sign in again.
 
 The site moves between pages with `#` links, and LinkedIn ignores everything after the `#`, so a plain link always previews as the home page. Share the **share link** instead; it shows the right title, summary and picture, then opens the page:
 
-`https://msvacads.com/share/<file-name>/`
+`http://msvacads.com/share/<file-name>/`
+
+The site's own home page (`http://msvacads.com/`) also previews as a card, using `images/og-default.png`. (Links use `http` until the HTTPS certificate for msvacads.com is issued; see the note in `scripts/build-content.js`.)
 
 `<file-name>` is the JSON file's name without `.json`, e.g. `share/greek-surplus-food-expansion/`. Share pages are made on every deploy, so new posts get one automatically. The picture is the first JPG/PNG in the post, or `images/og-default.png`.
