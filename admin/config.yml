@@ -472,6 +472,8 @@ collections:
           - { name: homeIntro, label: Home page introduction, widget: markdown, minimal: true, buttons: [bold, italic, strikethrough, link, code], editor_components: [], required: false, hint: "Paragraph under the title. Supports **bold**, *italic* and [links](https://example.com)." }
           - { name: bookletsHeading, label: Booklets section heading, widget: string, default: Strategy Booklets }
           - { name: postsHeading, label: Blog posts section heading, widget: string, default: Blog Posts }
+          - { name: bookletsIntro, label: Booklets page introduction, widget: markdown, minimal: true, buttons: [bold, italic, strikethrough, link, code], editor_components: [], required: false, hint: "Paragraph under the title on the Strategy Booklets page (#booklets)." }
+          - { name: postsIntro, label: Blog page introduction, widget: markdown, minimal: true, buttons: [bold, italic, strikethrough, link, code], editor_components: [], required: false, hint: "Paragraph under the title on the Blog page (#blog)." }
           - { name: casesHeading, label: Case studies page title, widget: string, default: My Case Studies }
           - { name: casesIntro, label: Case studies page introduction, widget: markdown, minimal: true, buttons: [bold, italic, strikethrough, link, code], editor_components: [], required: false, hint: "Paragraph under the title on the Case Studies page." }
           - { name: prepHeading, label: "Scholar's Vault page title", widget: string, default: "Scholar’s Vault" }
