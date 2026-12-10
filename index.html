@@ -122,10 +122,12 @@
         </a>
       </div>
       <nav class="flex items-center gap-1 text-sm font-medium" aria-label="Site">
-        <a href="#" data-home class="top-link hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-lg hover:bg-ink-100 dark:hover:bg-white/5" data-top="home"><i class="fa-solid fa-book text-xs opacity-70"></i>Library</a>
-        <a href="#case-studies" data-cases class="top-link inline-flex items-center gap-1.5 h-9 px-2 sm:px-3 whitespace-nowrap rounded-lg hover:bg-ink-100 dark:hover:bg-white/5" data-top="cases"><i class="fa-solid fa-briefcase text-xs opacity-70"></i><span id="casesNavLabel" class="hidden sm:inline">Case Studies</span><span class="sr-only sm:hidden">Case Studies</span></a>
-        <a href="#prep" data-prep class="top-link inline-flex items-center gap-1.5 h-9 px-2 sm:px-3 whitespace-nowrap rounded-lg hover:bg-ink-100 dark:hover:bg-white/5" data-top="prep"><i class="prep-icon fa-solid fa-graduation-cap text-xs opacity-70"></i><span class="prep-name hidden sm:inline">Scholar&rsquo;s Vault</span><span class="prep-name sr-only sm:hidden">Scholar&rsquo;s Vault</span></a>
-        <a href="#about" data-about class="top-link inline-flex items-center gap-1.5 h-9 px-2 sm:px-3 whitespace-nowrap rounded-lg hover:bg-ink-100 dark:hover:bg-white/5" data-top="about"><i class="fa-solid fa-user text-xs opacity-70"></i><span class="hidden sm:inline">About</span><span class="sr-only sm:hidden">About</span></a>
+        <a href="#" data-home class="top-link hidden sm:inline-flex items-center gap-1.5 h-9 px-3 rounded-lg hover:bg-ink-100 dark:hover:bg-white/5" data-top="home"><i class="fa-solid fa-house text-xs opacity-70"></i>Home</a>
+        <a href="#booklets" data-booklets class="top-link inline-flex items-center gap-1.5 h-9 px-1.5 sm:px-3 whitespace-nowrap rounded-lg hover:bg-ink-100 dark:hover:bg-white/5" data-top="booklets"><i class="fa-solid fa-book text-xs opacity-70"></i><span class="hidden sm:inline">Booklets</span><span class="sr-only sm:hidden">Strategy Booklets</span></a>
+        <a href="#blog" data-blog class="top-link inline-flex items-center gap-1.5 h-9 px-1.5 sm:px-3 whitespace-nowrap rounded-lg hover:bg-ink-100 dark:hover:bg-white/5" data-top="blog"><i class="fa-solid fa-pen-nib text-xs opacity-70"></i><span class="hidden sm:inline">Blog</span><span class="sr-only sm:hidden">Blog</span></a>
+        <a href="#case-studies" data-cases class="top-link inline-flex items-center gap-1.5 h-9 px-1.5 sm:px-3 whitespace-nowrap rounded-lg hover:bg-ink-100 dark:hover:bg-white/5" data-top="cases"><i class="fa-solid fa-briefcase text-xs opacity-70"></i><span id="casesNavLabel" class="hidden sm:inline">Case Studies</span><span class="sr-only sm:hidden">Case Studies</span></a>
+        <a href="#prep" data-prep class="top-link inline-flex items-center gap-1.5 h-9 px-1.5 sm:px-3 whitespace-nowrap rounded-lg hover:bg-ink-100 dark:hover:bg-white/5" data-top="prep"><i class="prep-icon fa-solid fa-graduation-cap text-xs opacity-70"></i><span class="prep-name hidden sm:inline">Scholar&rsquo;s Vault</span><span class="prep-name sr-only sm:hidden">Scholar&rsquo;s Vault</span></a>
+        <a href="#about" data-about class="top-link inline-flex items-center gap-1.5 h-9 px-1.5 sm:px-3 whitespace-nowrap rounded-lg hover:bg-ink-100 dark:hover:bg-white/5" data-top="about"><i class="fa-solid fa-user text-xs opacity-70"></i><span class="hidden sm:inline">About</span><span class="sr-only sm:hidden">About</span></a>
       </nav>
     </div>
   </header>
@@ -136,18 +138,27 @@
   <!-- Sidebar -->
   <aside id="sidebar" class="fixed top-16 bottom-0 left-0 w-72 z-40 bg-ink-50 dark:bg-ink-900 border-r border-ink-200 dark:border-white/10 -translate-x-full lg:translate-x-0 transition-transform duration-300">
     <div class="sidebar-scroll h-full overflow-y-auto px-4 py-6 space-y-8">
-      <button data-home class="home-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium border border-ink-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/5 transition">
-        <i class="fa-solid fa-house text-accent dark:text-accent-dark"></i><span>Library Home</span>
-        <span id="homeCount" class="ml-auto text-[11px] font-mono text-ink-700/50 dark:text-white/40"></span>
-      </button>
-      <button data-cases class="cases-link -mt-6 w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium border border-ink-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/5 transition">
-        <i class="fa-solid fa-briefcase text-accent dark:text-accent-dark"></i><span id="casesSideLabel">My Case Studies</span>
-        <span id="casesCount" class="ml-auto text-[11px] font-mono text-ink-700/50 dark:text-white/40"></span>
-      </button>
-      <button data-prep class="prep-link -mt-6 w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium border border-ink-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/5 transition">
-        <i class="prep-icon fa-solid fa-graduation-cap text-accent dark:text-accent-dark"></i><span class="prep-name">Scholar&rsquo;s Vault</span>
-        <span id="prepCount" class="ml-auto text-[11px] font-mono text-ink-700/50 dark:text-white/40"></span>
-      </button>
+      <div class="space-y-2">
+        <button data-home class="home-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium border border-ink-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/5 transition">
+          <i class="fa-solid fa-house text-accent dark:text-accent-dark"></i><span>Home</span>
+        </button>
+        <button data-booklets class="booklets-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium border border-ink-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/5 transition">
+          <i class="fa-solid fa-book text-accent dark:text-accent-dark"></i><span class="booklets-name">Strategy Booklets</span>
+          <span id="bookletsCount" class="ml-auto text-[11px] font-mono text-ink-700/50 dark:text-white/40"></span>
+        </button>
+        <button data-blog class="blog-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium border border-ink-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/5 transition">
+          <i class="fa-solid fa-pen-nib text-accent dark:text-accent-dark"></i><span class="posts-name">Blog Posts</span>
+          <span id="postsCount" class="ml-auto text-[11px] font-mono text-ink-700/50 dark:text-white/40"></span>
+        </button>
+        <button data-cases class="cases-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium border border-ink-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/5 transition">
+          <i class="fa-solid fa-briefcase text-accent dark:text-accent-dark"></i><span id="casesSideLabel">My Case Studies</span>
+          <span id="casesCount" class="ml-auto text-[11px] font-mono text-ink-700/50 dark:text-white/40"></span>
+        </button>
+        <button data-prep class="prep-link w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium border border-ink-200 dark:border-white/10 hover:bg-white dark:hover:bg-white/5 transition">
+          <i class="prep-icon fa-solid fa-graduation-cap text-accent dark:text-accent-dark"></i><span class="prep-name">Scholar&rsquo;s Vault</span>
+          <span id="prepCount" class="ml-auto text-[11px] font-mono text-ink-700/50 dark:text-white/40"></span>
+        </button>
+      </div>
       <section>
         <h2 class="px-2 mb-3 text-[11px] font-semibold uppercase tracking-[.14em] text-ink-700/50 dark:text-white/40">Select Booklet</h2>
         <ul id="bookletList" class="space-y-1.5"></ul>
@@ -180,6 +191,9 @@
     <!-- Home / library view -->
     <section id="home" class="max-w-5xl mx-auto px-4 sm:px-8 py-10 sm:py-14 hidden"></section>
 
+    <!-- Strategy booklets page (#booklets) and blog page (#blog) -->
+    <section id="listView" class="max-w-5xl mx-auto px-4 sm:px-8 py-10 sm:py-14 hidden"></section>
+
     <!-- My case studies (projects and case competitions) -->
     <section id="casesView" class="max-w-5xl mx-auto px-4 sm:px-8 py-10 sm:py-14 hidden"></section>
 
@@ -196,8 +210,8 @@
     <div id="bookletView" class="hidden">
       <div id="contentBar" class="sticky top-16 z-30 bg-ink-50/90 dark:bg-ink-900/90 backdrop-blur border-b border-ink-200 dark:border-white/10">
         <div class="max-w-4xl mx-auto px-4 sm:px-8 h-14 flex items-center gap-3">
-          <button id="barBack" data-home class="shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium border border-ink-200 dark:border-white/15 hover:bg-white dark:hover:bg-white/5" title="Back to library">
-            <i class="fa-solid fa-arrow-left text-[10px]"></i><span class="hidden sm:inline">Library</span>
+          <button id="barBack" data-booklets class="shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium border border-ink-200 dark:border-white/15 hover:bg-white dark:hover:bg-white/5" title="Back to booklets">
+            <i class="fa-solid fa-arrow-left text-[10px]"></i><span class="hidden sm:inline">Booklets</span>
           </button>
           <span class="shrink-0 w-px h-5 bg-ink-200 dark:bg-white/10"></span>
           <nav id="barLinks" class="flex-1 min-w-0 flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="Chapters in this booklet"></nav>
@@ -258,6 +272,8 @@
     homeIntro: 'Business strategy booklets and blog posts for case competitors, students and operators. Each booklet moves from a plain-English intuition to a full framework, a real case, a 3-slide deck plan and a startup idea with numbers.',
     bookletsHeading: 'Strategy Booklets',
     postsHeading: 'Blog Posts',
+    bookletsIntro: 'Each booklet takes one business idea from a plain-English intuition to a full framework, a real company case, a 3-slide deck plan and a startup idea with numbers.',
+    postsIntro: 'Short, direct answers to the business questions students and operators search for, each tied back to a booklet or one of my case studies.',
     casesHeading: 'My Case Studies',
     casesIntro: 'The ventures I have built and the case competitions I have taken part in, written up the way we would study any company: what we set out to do, what happened, and what we learned.',
     prepHeading: 'Scholar’s Vault',
@@ -371,6 +387,8 @@
     const site = Object.fromEntries(Object.entries(merged).map(([k, v]) => [k, esc(v ?? '')]));
     site.homeIntro = inlineMd(String(merged.homeIntro ?? ''));
     site.casesIntro = inlineMd(String(merged.casesIntro ?? ''));
+    site.bookletsIntro = inlineMd(String(merged.bookletsIntro ?? ''));
+    site.postsIntro = inlineMd(String(merged.postsIntro ?? ''));
     site.prepIntro = inlineMd(String(merged.prepIntro ?? ''));
     site.plainName = String(merged.siteName || SITE_DEFAULTS.siteName); // for browser tab titles
     return site;
@@ -755,10 +773,12 @@
   let caseFilter = 'All';
   let activeTopic = 'All';
   let query = '';
+  // Which list the #listView page shows: 'booklets' (#booklets) or 'blog' (#blog).
+  let listKind = 'booklets';
 
-  function allTopics() {
+  function allTopics(items) {
     const counts = {};
-    [...BOOKLETS, ...POSTS].forEach(b => b.topics.forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
+    items.forEach(b => b.topics.forEach(t => { counts[t] = (counts[t] || 0) + 1; }));
     return Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   }
 
@@ -771,8 +791,62 @@
   const filteredBooklets = () => BOOKLETS.filter(b => matches(b, [b.title, b.subtitle, b.industry, b.audience]));
   const filteredPosts = () => POSTS.filter(p => matches(p, [p.title, p.summary, p.body || '']));
 
+  const topicTags = (topics, kind) => topics.map(t => `<button data-topic="${t}" data-topic-kind="${kind}" class="text-[11px] px-2 py-0.5 rounded-md bg-ink-100 dark:bg-white/10 hover:bg-ink-200 dark:hover:bg-white/20">#${t}</button>`).join('');
+  const sectionHead = (icon, label, n) => `<h2 class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.14em] ${muted} mb-4"><i class="fa-solid ${icon} text-accent dark:text-accent-dark"></i>${label}<span class="font-mono opacity-60">${n}</span></h2>`;
+
+  function bookletCard(b) {
+    return `
+      <div class="${card} overflow-hidden flex flex-col hover:shadow-xl hover:shadow-black/5 hover:-translate-y-0.5 transition">
+        <button data-open="${b.id}" class="text-left relative bg-ink-900 text-white p-6 overflow-hidden">
+          <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-gradient-to-br ${b.color} opacity-40 blur-2xl"></div>
+          <div class="absolute right-5 bottom-4 text-5xl opacity-10"><i class="fa-solid ${b.icon}"></i></div>
+          <p class="relative text-[10px] font-mono tracking-widest text-white/50">${b.volume} · ${b.industry.toUpperCase()}</p>
+          <h3 class="relative font-serif text-2xl font-semibold leading-tight mt-2 pr-10">${b.title}</h3>
+        </button>
+        <div class="p-6 flex-1 flex flex-col gap-4">
+          <p class="text-sm leading-relaxed ${muted}">${b.subtitle}</p>
+          <div class="flex flex-wrap gap-1.5">${topicTags(b.topics, 'booklets')}</div>
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[.14em] ${muted} mb-2">Jump to chapter</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${chaptersOf(b).map(c => `<a href="#${b.id}" data-open="${b.id}" data-chapter-target="${c.id}" title="${c.label}" class="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full border border-ink-200 dark:border-white/15 hover:border-accent hover:text-accent dark:hover:border-accent-dark dark:hover:text-accent-dark"><i class="fa-solid ${c.icon} text-[10px]"></i>Ch ${c.num}</a>`).join('')}
+            </div>
+          </div>
+          <div class="mt-auto pt-4 border-t border-ink-200 dark:border-white/10 flex items-center justify-between text-xs ${muted}">
+            <span><i class="fa-regular fa-clock mr-1"></i>${b.readTime} min · ${b.audience}</span>
+            <button data-open="${b.id}" class="font-semibold text-ink-900 dark:text-white hover:text-accent dark:hover:text-accent-dark">Read booklet <i class="fa-solid fa-arrow-right ml-1"></i></button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function postCard(p) {
+    return `
+      <div class="${card} p-6 flex flex-col sm:flex-row gap-4 sm:items-start hover:shadow-xl hover:shadow-black/5 transition">
+        <div class="sm:w-32 shrink-0 text-xs ${muted} font-mono pt-1">${formatDate(p.date)}</div>
+        <div class="min-w-0 flex-1">
+          <a href="#post-${p.slug}" data-post="${p.slug}" class="font-serif text-xl font-semibold leading-snug hover:text-accent dark:hover:text-accent-dark">${p.title}</a>
+          <p class="text-sm leading-relaxed ${muted} mt-1.5">${p.summary}</p>
+          <div class="flex flex-wrap items-center gap-1.5 mt-3">${topicTags(p.topics, 'blog')}<span class="text-xs ${muted} ml-1"><i class="fa-regular fa-clock mr-1"></i>${p.readTime} min read</span></div>
+        </div>
+      </div>`;
+  }
+
+  // Home: a short front page that points to each section, with the newest few items of each.
   function renderHomeShell() {
     const totalMin = BOOKLETS.reduce((n, b) => n + b.readTime, 0);
+    const sectionCard = (attr, gradient, icon, title, text) => `
+      <button ${attr} class="group w-full text-left ${card} p-5 sm:p-6 flex items-center gap-4 hover:border-ink-900 dark:hover:border-white/40 transition">
+        <span class="shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br ${gradient} text-white grid place-items-center"><i class="${icon}"></i></span>
+        <span class="min-w-0 flex-1">
+          <span class="block font-serif text-xl font-semibold">${title}</span>
+          <span class="block text-sm ${muted} mt-0.5">${text}</span>
+        </span>
+        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
+      </button>`;
+    const seeAll = (attr, label) => `<button ${attr} class="text-sm font-semibold text-ink-900 dark:text-white hover:text-accent dark:hover:text-accent-dark">${label} <i class="fa-solid fa-arrow-right ml-1"></i></button>`;
+    const newestBooklets = BOOKLETS.slice(-4).reverse();
+    const newestPosts = POSTS.slice(0, 4);
     $('#home').innerHTML = `
       <div class="mb-10">
         ${SITE.homeEyebrow ? `<p class="text-[11px] font-semibold uppercase tracking-[.14em] text-accent dark:text-accent-dark mb-3">${SITE.homeEyebrow}</p>` : ''}
@@ -786,29 +860,44 @@
         </div>
       </div>
 
-      ${CASES.length ? `<button data-cases class="group w-full text-left mb-10 ${card} p-5 sm:p-6 flex items-center gap-4 hover:border-ink-900 dark:hover:border-white/40 transition">
-        <span class="shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white grid place-items-center"><i class="fa-solid fa-briefcase"></i></span>
-        <span class="min-w-0 flex-1">
-          <span class="block font-serif text-xl font-semibold">${SITE.casesHeading}</span>
-          <span class="block text-sm ${muted} mt-0.5">${CASES.length} ${CASES.length === 1 ? 'write-up' : 'write-ups'} of my own projects and case competitions.</span>
-        </span>
-        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
-      </button>` : ''}
+      <div class="grid md:grid-cols-2 gap-4 mb-14">
+        ${sectionCard('data-booklets', 'from-orange-500 to-amber-600', 'fa-solid fa-book', SITE.bookletsHeading, `${BOOKLETS.length} long-form booklets, from intuition to framework to startup idea.`)}
+        ${sectionCard('data-blog', 'from-sky-500 to-indigo-600', 'fa-solid fa-pen-nib', SITE.postsHeading, `${POSTS.length} short posts answering one business question each.`)}
+        ${CASES.length ? sectionCard('data-cases', 'from-emerald-500 to-teal-600', 'fa-solid fa-briefcase', SITE.casesHeading, `${CASES.length} ${CASES.length === 1 ? 'write-up' : 'write-ups'} of my own projects and case competitions.`) : ''}
+        ${sectionCard('data-prep', 'from-rose-500 to-pink-600', `prep-icon fa-solid ${prepLocked() ? 'fa-lock' : 'fa-graduation-cap'}`, SITE.prepHeading, 'Study guides, handbooks and practice workbooks for MBA entrants and case competitors.')}
+      </div>
 
-      <button data-prep class="group w-full text-left ${CASES.length ? '-mt-6' : ''} mb-10 ${card} p-5 sm:p-6 flex items-center gap-4 hover:border-ink-900 dark:hover:border-white/40 transition">
-        <span class="shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white grid place-items-center"><i class="prep-icon fa-solid ${prepLocked() ? 'fa-lock' : 'fa-graduation-cap'}"></i></span>
-        <span class="min-w-0 flex-1">
-          <span class="block font-serif text-xl font-semibold">${SITE.prepHeading}</span>
-          <span class="block text-sm ${muted} mt-0.5">Study guides, handbooks and practice workbooks for MBA entrants and case competitors.</span>
-        </span>
-        <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition"></i>
-      </button>
+      ${newestBooklets.length ? `<section class="mb-14">
+        <div class="flex items-baseline justify-between gap-4">${sectionHead('fa-book', `Newest ${SITE.bookletsHeading}`, '')}${seeAll('data-booklets', `All ${BOOKLETS.length} booklets`)}</div>
+        <div class="grid md:grid-cols-2 gap-6">${newestBooklets.map(bookletCard).join('')}</div>
+      </section>` : ''}
 
+      ${newestPosts.length ? `<section>
+        <div class="flex items-baseline justify-between gap-4">${sectionHead('fa-pen-nib', `Latest ${SITE.postsHeading}`, '')}${seeAll('data-blog', `All ${POSTS.length} posts`)}</div>
+        <div class="space-y-4">${newestPosts.map(postCard).join('')}</div>
+      </section>` : ''}`;
+  }
+
+  // #booklets and #blog: one section each, with its own search and topic filter.
+  const listItems = () => (listKind === 'blog' ? POSTS : BOOKLETS);
+
+  function renderListShell() {
+    const isBlog = listKind === 'blog';
+    const heading = isBlog ? SITE.postsHeading : SITE.bookletsHeading;
+    const intro = isBlog ? SITE.postsIntro : SITE.bookletsIntro;
+    const noun = isBlog ? 'posts' : 'booklets';
+    $('#listView').innerHTML = `
+      <button data-home class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium border border-ink-200 dark:border-white/15 hover:bg-white dark:hover:bg-white/5 mb-8"><i class="fa-solid fa-arrow-left text-[10px]"></i>Home</button>
+      <div class="mb-10">
+        <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-accent dark:text-accent-dark mb-3">${isBlog ? 'The Blog' : 'The Booklets'}</p>
+        <h1 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1]">${heading}</h1>
+        ${intro ? `<p class="mt-4 text-lg max-w-2xl ${muted} leading-relaxed">${intro}</p>` : ''}
+      </div>
       <div class="flex flex-col gap-4 mb-8">
         <div class="relative max-w-md">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs ${muted}"></i>
-          <label for="librarySearch" class="sr-only">Search booklets and posts</label>
-          <input id="librarySearch" type="search" placeholder="Search booklets, posts and topics…" value="${query.replace(/"/g, '&quot;')}"
+          <label for="librarySearch" class="sr-only">Search ${noun}</label>
+          <input id="librarySearch" type="search" placeholder="Search ${noun} and topics…" value="${query.replace(/"/g, '&quot;')}"
             class="w-full h-10 pl-9 pr-3 rounded-xl text-sm border border-ink-200 dark:border-white/15 bg-white dark:bg-white/5 focus:outline-none focus:ring-2 focus:ring-accent dark:focus:ring-accent-dark" />
         </div>
         <div>
@@ -816,71 +905,46 @@
           <div id="topicChips" class="flex flex-wrap gap-2"></div>
         </div>
       </div>
-
       <p id="resultCount" class="text-sm ${muted} mb-6"></p>
-      <div id="homeResults" class="space-y-12"></div>`;
-    $('#librarySearch').addEventListener('input', e => { query = e.target.value; renderHomeResults(); });
-    renderHomeResults();
+      <div id="listResults"></div>`;
+    $('#librarySearch').addEventListener('input', e => { query = e.target.value; renderListResults(); });
+    renderListResults();
   }
 
-  function renderHomeResults() {
+  function renderListResults() {
+    const isBlog = listKind === 'blog';
+    const all = listItems();
     const chipCls = 'topic-chip inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full text-xs font-medium border border-ink-200 dark:border-white/15 hover:border-ink-900 dark:hover:border-white/50 transition';
-    $('#topicChips').innerHTML = [['All', BOOKLETS.length + POSTS.length], ...allTopics()].map(([t, n]) => `
+    $('#topicChips').innerHTML = [['All', all.length], ...allTopics(all)].map(([t, n]) => `
       <button data-topic="${t}" class="${chipCls} ${t === activeTopic ? 'active' : ''}" aria-pressed="${t === activeTopic}">
         ${t}<span class="opacity-50 font-mono">${n}</span>
       </button>`).join('');
-
-    const list = filteredBooklets();
-    const posts = filteredPosts();
-    const total = BOOKLETS.length + POSTS.length;
-    $('#resultCount').textContent = `Showing ${list.length + posts.length} of ${total} items` + (activeTopic !== 'All' ? ` in “${activeTopic.replace(/&amp;/g, '&')}”` : '') + (query.trim() ? ` matching “${query.trim()}”` : '');
-
-    const sectionHead = (icon, label, n) => `<h2 class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[.14em] ${muted} mb-4"><i class="fa-solid ${icon} text-accent dark:text-accent-dark"></i>${label}<span class="font-mono opacity-60">${n}</span></h2>`;
-    const topicTags = topics => topics.map(t => `<button data-topic="${t}" class="text-[11px] px-2 py-0.5 rounded-md bg-ink-100 dark:bg-white/10 hover:bg-ink-200 dark:hover:bg-white/20">#${t}</button>`).join('');
-
-    const bookletHtml = list.map(b => `
-      <div class="${card} overflow-hidden flex flex-col hover:shadow-xl hover:shadow-black/5 hover:-translate-y-0.5 transition">
-        <button data-open="${b.id}" class="text-left relative bg-ink-900 text-white p-6 overflow-hidden">
-          <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-gradient-to-br ${b.color} opacity-40 blur-2xl"></div>
-          <div class="absolute right-5 bottom-4 text-5xl opacity-10"><i class="fa-solid ${b.icon}"></i></div>
-          <p class="relative text-[10px] font-mono tracking-widest text-white/50">${b.volume} · ${b.industry.toUpperCase()}</p>
-          <h3 class="relative font-serif text-2xl font-semibold leading-tight mt-2 pr-10">${b.title}</h3>
-        </button>
-        <div class="p-6 flex-1 flex flex-col gap-4">
-          <p class="text-sm leading-relaxed ${muted}">${b.subtitle}</p>
-          <div class="flex flex-wrap gap-1.5">${topicTags(b.topics)}</div>
-          <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[.14em] ${muted} mb-2">Jump to chapter</p>
-            <div class="flex flex-wrap gap-1.5">
-              ${chaptersOf(b).map(c => `<a href="#${b.id}" data-open="${b.id}" data-chapter-target="${c.id}" title="${c.label}" class="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full border border-ink-200 dark:border-white/15 hover:border-accent hover:text-accent dark:hover:border-accent-dark dark:hover:text-accent-dark"><i class="fa-solid ${c.icon} text-[10px]"></i>Ch ${c.num}</a>`).join('')}
-            </div>
-          </div>
-          <div class="mt-auto pt-4 border-t border-ink-200 dark:border-white/10 flex items-center justify-between text-xs ${muted}">
-            <span><i class="fa-regular fa-clock mr-1"></i>${b.readTime} min · ${b.audience}</span>
-            <button data-open="${b.id}" class="font-semibold text-ink-900 dark:text-white hover:text-accent dark:hover:text-accent-dark">Read booklet <i class="fa-solid fa-arrow-right ml-1"></i></button>
-          </div>
-        </div>
-      </div>`).join('');
-
-    const postHtml = posts.map(p => `
-      <div class="${card} p-6 flex flex-col sm:flex-row gap-4 sm:items-start hover:shadow-xl hover:shadow-black/5 transition">
-        <div class="sm:w-32 shrink-0 text-xs ${muted} font-mono pt-1">${formatDate(p.date)}</div>
-        <div class="min-w-0 flex-1">
-          <a href="#post-${p.slug}" data-post="${p.slug}" class="font-serif text-xl font-semibold leading-snug hover:text-accent dark:hover:text-accent-dark">${p.title}</a>
-          <p class="text-sm leading-relaxed ${muted} mt-1.5">${p.summary}</p>
-          <div class="flex flex-wrap items-center gap-1.5 mt-3">${topicTags(p.topics)}<span class="text-xs ${muted} ml-1"><i class="fa-regular fa-clock mr-1"></i>${p.readTime} min read</span></div>
-        </div>
-      </div>`).join('');
-
-    $('#homeResults').innerHTML = (list.length + posts.length) ? `
-      ${list.length ? `<section>${sectionHead('fa-book', SITE.bookletsHeading, list.length)}<div class="grid md:grid-cols-2 gap-6">${bookletHtml}</div></section>` : ''}
-      ${posts.length ? `<section>${sectionHead('fa-pen-nib', SITE.postsHeading, posts.length)}<div class="space-y-4">${postHtml}</div></section>` : ''}` : `
+    const shown = isBlog ? filteredPosts() : filteredBooklets();
+    const noun = isBlog ? (all.length === 1 ? 'post' : 'posts') : (all.length === 1 ? 'booklet' : 'booklets');
+    $('#resultCount').textContent = `Showing ${shown.length} of ${all.length} ${noun}` + (activeTopic !== 'All' ? ` in “${activeTopic.replace(/&amp;/g, '&')}”` : '') + (query.trim() ? ` matching “${query.trim()}”` : '');
+    $('#listResults').innerHTML = shown.length
+      ? (isBlog ? `<div class="space-y-4">${shown.map(postCard).join('')}</div>` : `<div class="grid md:grid-cols-2 gap-6">${shown.map(bookletCard).join('')}</div>`)
+      : `
       <div class="${card} p-10 text-center">
         <i class="fa-regular fa-folder-open text-3xl ${muted}"></i>
         <p class="font-semibold mt-3">Nothing matches these filters</p>
         <p class="text-sm ${muted} mt-1">Try another topic or clear the search.</p>
         <button data-reset-filters class="mt-4 text-sm font-medium text-accent dark:text-accent-dark">Clear filters</button>
       </div>`;
+  }
+
+  function showList(kind) {
+    if (kind !== listKind) query = ''; // a search typed on one list doesn't carry to the other
+    view = 'list';
+    listKind = kind;
+    if (activeTopic !== 'All' && !allTopics(listItems()).some(([t]) => t === activeTopic)) activeTopic = 'All';
+    if (observer) observer.disconnect();
+    showOnly('#listView');
+    renderListShell();
+    renderSidebar();
+    const heading = plainText(kind === 'blog' ? SITE.postsHeading : SITE.bookletsHeading);
+    document.title = `${heading} · ${SITE.plainName}`;
+    window.scrollTo({ top: 0 });
   }
 
   /* =========================================================
@@ -911,7 +975,7 @@
         </div>
       </div>`).join('');
     $('#casesView').innerHTML = `
-      <button data-home class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium border border-ink-200 dark:border-white/15 hover:bg-white dark:hover:bg-white/5 mb-8"><i class="fa-solid fa-arrow-left text-[10px]"></i>Library</button>
+      <button data-home class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium border border-ink-200 dark:border-white/15 hover:bg-white dark:hover:bg-white/5 mb-8"><i class="fa-solid fa-arrow-left text-[10px]"></i>Home</button>
       <div class="mb-10">
         <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-accent dark:text-accent-dark mb-3">Projects &amp; case competitions</p>
         <h1 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1]">${SITE.casesHeading}</h1>
@@ -960,7 +1024,7 @@
     const linkedin = safeHref(a.linkedin);
     const photo = a.photo ? esc(a.photo) : '';
     $('#aboutView').innerHTML = `
-      <button data-home class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium border border-ink-200 dark:border-white/15 hover:bg-white dark:hover:bg-white/5 mb-8"><i class="fa-solid fa-arrow-left text-[10px]"></i>Library</button>
+      <button data-home class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium border border-ink-200 dark:border-white/15 hover:bg-white dark:hover:bg-white/5 mb-8"><i class="fa-solid fa-arrow-left text-[10px]"></i>Home</button>
       <div class="grid md:grid-cols-[minmax(0,1fr)_280px] gap-8 md:gap-12 items-start mb-12">
         <div class="order-2 md:order-1">
           <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-accent dark:text-accent-dark mb-3">${esc(a.eyebrow || 'About')}</p>
@@ -1422,7 +1486,7 @@
 
   function renderPrepPage() {
     const head = `
-      <button data-home class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium border border-ink-200 dark:border-white/15 hover:bg-white dark:hover:bg-white/5 mb-8"><i class="fa-solid fa-arrow-left text-[10px]"></i>Library</button>
+      <button data-home class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium border border-ink-200 dark:border-white/15 hover:bg-white dark:hover:bg-white/5 mb-8"><i class="fa-solid fa-arrow-left text-[10px]"></i>Home</button>
       <div class="mb-10">
         <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-accent dark:text-accent-dark mb-3">${PREP_STREAMS ? 'Cohorts, guides &amp; workbooks' : 'Guides, handbooks &amp; workbooks'}</p>
         <h1 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1]">${SITE.prepHeading}</h1>
@@ -1611,7 +1675,14 @@
      SIDEBAR, CONTENT BAR & ROUTING
      ========================================================= */
   function renderSidebar() {
-    $('#homeCount').textContent = BOOKLETS.length + POSTS.length;
+    const onBooklets = (view === 'list' && listKind === 'booklets') || (view === 'booklet' && docKind === 'booklet');
+    const onBlog = (view === 'list' && listKind === 'blog') || view === 'post';
+    $('#bookletsCount').textContent = BOOKLETS.length || '';
+    $('#postsCount').textContent = POSTS.length || '';
+    $('.booklets-link').classList.toggle('bg-white', view === 'list' && listKind === 'booklets');
+    $('.booklets-link').classList.toggle('dark:bg-white/5', view === 'list' && listKind === 'booklets');
+    $('.blog-link').classList.toggle('bg-white', view === 'list' && listKind === 'blog');
+    $('.blog-link').classList.toggle('dark:bg-white/5', view === 'list' && listKind === 'blog');
     $('#postSection').classList.toggle('hidden', !POSTS.length);
     $('#postList').innerHTML = POSTS.slice(0, 8).map(p => {
       const active = view === 'post' && p.slug === currentPost;
@@ -1624,7 +1695,7 @@
     $('.cases-link').classList.toggle('dark:bg-white/5', view === 'cases');
     $('#casesCount').textContent = CASES.length || '';
     const onPrep = view === 'prep' || (view === 'booklet' && docKind === 'prep');
-    $$('.top-link').forEach(l => l.classList.toggle('active', l.dataset.top === (onCases ? 'cases' : onPrep ? 'prep' : view === 'home' ? 'home' : view === 'about' ? 'about' : '')));
+    $$('.top-link').forEach(l => l.classList.toggle('active', l.dataset.top === (onCases ? 'cases' : onPrep ? 'prep' : onBooklets ? 'booklets' : onBlog ? 'blog' : view === 'home' ? 'home' : view === 'about' ? 'about' : '')));
     $('.prep-link').classList.toggle('bg-white', view === 'prep');
     $('.prep-link').classList.toggle('dark:bg-white/5', view === 'prep');
     $('#prepCount').textContent = PREP.length || '';
@@ -1672,11 +1743,12 @@
     const isCase = docKind === 'case';
     const isPrep = docKind === 'prep';
     const back = $('#barBack');
-    back.toggleAttribute('data-home', !isCase && !isPrep);
+    back.toggleAttribute('data-home', false);
+    back.toggleAttribute('data-booklets', !isCase && !isPrep);
     back.toggleAttribute('data-cases', isCase);
     back.toggleAttribute('data-prep', isPrep);
-    back.title = isCase ? 'Back to case studies' : isPrep ? `Back to ${plainText(SITE.prepHeading)}` : 'Back to library';
-    back.querySelector('span').textContent = isCase ? 'Case studies' : isPrep ? plainText(SITE.prepHeading) : 'Library';
+    back.title = isCase ? 'Back to case studies' : isPrep ? `Back to ${plainText(SITE.prepHeading)}` : `Back to ${plainText(SITE.bookletsHeading)}`;
+    back.querySelector('span').textContent = isCase ? 'Case studies' : isPrep ? plainText(SITE.prepHeading) : 'Booklets';
     $('#barLinks').innerHTML = chaptersOf(currentDoc()).map(c => `
       <a href="#${c.id}" data-target="${c.id}" class="bar-link shrink-0 inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium border border-transparent text-ink-700/80 dark:text-white/70 hover:border-ink-200 dark:hover:border-white/15 transition whitespace-nowrap">
         <span class="font-mono opacity-60">${c.num}</span>${c.label}
@@ -1702,7 +1774,7 @@
 
   let currentPost = null;
   function showOnly(id) {
-    ['#home', '#casesView', '#aboutView', '#prepView', '#bookletView', '#postView'].forEach(sel => $(sel).classList.toggle('hidden', sel !== id));
+    ['#home', '#listView', '#casesView', '#aboutView', '#prepView', '#bookletView', '#postView'].forEach(sel => $(sel).classList.toggle('hidden', sel !== id));
   }
 
   function showHome() {
@@ -1745,7 +1817,7 @@
     if (observer) observer.disconnect();
     showOnly('#postView');
     $('#postView').innerHTML = `
-      <button data-home class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium border border-ink-200 dark:border-white/15 hover:bg-white dark:hover:bg-white/5 mb-8"><i class="fa-solid fa-arrow-left text-[10px]"></i>Library</button>
+      <button data-blog class="inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-medium border border-ink-200 dark:border-white/15 hover:bg-white dark:hover:bg-white/5 mb-8"><i class="fa-solid fa-arrow-left text-[10px]"></i>Blog</button>
       <p class="text-[11px] font-semibold uppercase tracking-[.14em] text-accent dark:text-accent-dark">Blog Post · ${formatDate(p.date)}</p>
       <h1 class="font-serif text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.1] mt-3">${p.title}</h1>
       ${p.summary ? `<p class="mt-4 text-lg ${muted} leading-relaxed">${p.summary}</p>` : ''}
@@ -1761,6 +1833,8 @@
 
   function route(hash, chapter) {
     if (hash.startsWith('post-')) showPost(hash.slice(5));
+    else if (hash === 'booklets') showList('booklets');
+    else if (hash === 'blog') showList('blog');
     else if (hash === 'case-studies') showCases();
     else if (hash === 'about') showAbout();
     else if (hash === 'prep') showPrep();
@@ -1800,6 +1874,10 @@
   document.addEventListener('click', e => {
     const home = e.target.closest('[data-home]');
     if (home) { e.preventDefault(); closeMenu(); navigate('home'); return; }
+    const bookletsLink = e.target.closest('[data-booklets]');
+    if (bookletsLink) { e.preventDefault(); closeMenu(); activeTopic = 'All'; query = ''; navigate('booklets'); return; }
+    const blogLink = e.target.closest('[data-blog]');
+    if (blogLink) { e.preventDefault(); closeMenu(); activeTopic = 'All'; query = ''; navigate('blog'); return; }
     const casesLink = e.target.closest('[data-cases]');
     if (casesLink) { e.preventDefault(); closeMenu(); navigate('case-studies'); return; }
     const aboutLink = e.target.closest('[data-about]');
@@ -1838,10 +1916,11 @@
     const topic = e.target.closest('[data-topic]');
     if (topic) {
       e.preventDefault(); activeTopic = esc(topic.dataset.topic); // topics are stored escaped
-      if (view === 'home') renderHomeResults(); else navigate('home');
+      if (view === 'list') renderListResults();
+      else { query = ''; navigate(topic.dataset.topicKind || (view === 'post' ? 'blog' : 'booklets')); }
       return;
     }
-    if (e.target.closest('[data-reset-filters]')) { activeTopic = 'All'; query = ''; renderHomeShell(); return; }
+    if (e.target.closest('[data-reset-filters]')) { activeTopic = 'All'; query = ''; renderListShell(); return; }
     const open = e.target.closest('[data-open]');
     if (open) {
       e.preventDefault(); closeMenu();
@@ -1979,6 +2058,8 @@
       libraryReady = true;
       if (PREVIEW) { if (pendingPreview) renderPreview(pendingPreview); return; }
       $$('.prep-name').forEach(el => { el.innerHTML = SITE.prepHeading; });
+      $$('.booklets-name').forEach(el => { el.innerHTML = SITE.bookletsHeading; });
+      $$('.posts-name').forEach(el => { el.innerHTML = SITE.postsHeading; });
       route(location.hash.slice(1));
       checkPrepAccess().then(() => { if (!PREVIEW) renderSidebar(); });
     })
