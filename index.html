@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mathew - Blogs</title>
-  <meta name="description" content="Business case studies, strategy booklets and blog posts by Mathew: real projects, case competitions and the numbers behind them." />
+  <title>Mathew - Blogs: business case studies and strategy booklets for MBA students</title>
+  <meta name="description" content="Indian business case studies, strategy booklets and MBA case competition write-ups by Mathew Vadasseril, with the numbers behind each one." />
+  <meta name="author" content="Mathew Vadasseril" />
+  <!-- Search engines: plain-text copies of every piece live at read/<slug>/ (scripts/build-seo.js), listed in sitemap.xml -->
+  <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Mathew - Blogs","url":"http://msvacads.com/","inLanguage":"en-GB"},{"@type":"Person","name":"Mathew Vadasseril","url":"http://msvacads.com/read/about/","alumniOf":"Goa Institute of Management"}]}</script>
   <link rel="canonical" href="http://msvacads.com/" />
   <!-- Link previews (LinkedIn, WhatsApp, X). Each case study also gets its own share page: see scripts/build-content.js -->
   <meta property="og:type" content="website" />
@@ -205,7 +209,7 @@
     </div>
     <footer class="max-w-4xl mx-auto px-4 sm:px-8 pb-12 text-xs text-ink-700/50 dark:text-white/30 flex flex-wrap justify-between gap-2 border-t border-ink-200 dark:border-white/10 pt-6">
       <span id="footerText">&copy; <span id="year"></span> Mathew - Blogs. Educational content for strategy students &amp; operators.</span>
-      <span><a href="#about" data-about class="underline underline-offset-2 hover:text-accent dark:hover:text-accent-dark mr-3">About</a><span id="footerNote">Figures in startup models are illustrative.</span></span>
+      <span><a href="#about" data-about class="underline underline-offset-2 hover:text-accent dark:hover:text-accent-dark mr-3">About</a><a href="read/" class="underline underline-offset-2 hover:text-accent dark:hover:text-accent-dark mr-3">All articles</a><span id="footerNote">Figures in startup models are illustrative.</span></span>
     </footer>
   </main>
 
@@ -1707,7 +1711,7 @@
     showOnly('#home');
     renderHomeShell();
     renderSidebar();
-    document.title = SITE.plainName;
+    document.title = `${SITE.plainName}: business case studies and strategy booklets for MBA students`;
     window.scrollTo({ top: 0 });
   }
 

@@ -1,3 +1,6 @@
 content/library.json
 node_modules/
 share/
+read/
+sitemap.xml
+robots.txt

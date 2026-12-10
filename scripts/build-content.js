@@ -77,7 +77,7 @@ function writeSharePage(slug, hash, item) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>${title} · ${attr(site.siteName || 'Mathew - Blogs')}</title>
 <meta name="description" content="${desc}" />
-<link rel="canonical" href="${url}" />
+<link rel="canonical" href="${SITE_URL}read/${slug}/" />
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="${attr(site.siteName || 'Mathew - Blogs')}" />
 <meta property="og:title" content="${title}" />
@@ -112,3 +112,6 @@ if (branch && branch !== 'main') {
   fs.writeFileSync(configPath, config.replace(/^  branch: main$/m, `  branch: ${branch}`));
   console.log(`admin/config.yml: editor will save to the "${branch}" branch`);
 }
+
+// Search-engine pages: read/<slug>/ (full text of every piece), read/, sitemap.xml, robots.txt.
+require('./build-seo')({ root, siteUrl: SITE_URL, site, booklets, posts, cases, about, firstImage });
