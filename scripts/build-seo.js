@@ -178,7 +178,7 @@ module.exports = function buildSeo({ root, siteUrl, site, booklets, posts, cases
 ${it.desc ? `<p class="lede">${inline(it.desc)}</p>` : ''}
 <p class="meta">By Mathew Vadasseril${it.src.readTime ? ` · ${esc(it.src.readTime)} min read` : ''}</p>
 ${facts ? `<p class="meta">${facts}</p>` : ''}
-<a class="cta" href="${full}">Open the full version with charts and slides</a>
+<a class="cta" href="${full}">${it.body !== undefined ? 'Read it on msvacads.com' : 'Open the full version with charts and slides'}</a>
 ${toc}
 ${content}
 </article>
